@@ -10,13 +10,13 @@ class ProductObserver
 {
     public function created(Product $product)
     {
-        Notification::route('mail', 'admin@email.com')
+        Notification::route('mail', 'admin@admin.com')
             ->notify(new ProductNotification($product, 'created'));
     }
 
     public function deleted(Product $product)
     {
-        Notification::route('mail', 'admin@email.com')
+        Notification::route('mail', 'admin@admin.com')
             ->notify(new ProductNotification($product, 'deleted'));
     }
 }

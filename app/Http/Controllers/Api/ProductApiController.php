@@ -1,42 +1,37 @@
 <?php
-
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 
-class ProductController extends Controller
+class ProductApiController extends Controller
 {
     public function index()
     {
-        return response()->json(Product::all(), Response::HTTP_OK);
+        return response()->json(Product::paginate(), 200);
     }
 
     public function store(Request $request)
     {
         $product = Product::create($request->all());
-
-        return response()->json($product, Response::HTTP_CREATED);
+        return response()->json($product, 201);
     }
 
     public function show(Product $product)
     {
-        return response()->json($product, Response::HTTP_OK);
+        return response()->json($product, 200);
     }
 
     public function update(Request $request, Product $product)
     {
         $product->update($request->all());
-
-        return response()->json($product, Response::HTTP_OK);
+        return response()->json($product, 200);
     }
 
     public function destroy(Product $product)
     {
         $product->delete();
-
-        return response()->json(null, Response::HTTP_NO_CONTENT);
+        return response()->json(null, 204);
     }
 }

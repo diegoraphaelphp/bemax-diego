@@ -1,5 +1,10 @@
 <x-app-layout>
     <h1 class="mb-4">Categories</h1>
+    @if(session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
     <a class="btn btn-sm btn-primary" href="{{ route('products.create') }}"> New Product</a><br><br>
     <table class="table table-bordered table-striped">
         <thead class="table-dark">

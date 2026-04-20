@@ -15,7 +15,6 @@ class ProductController extends Controller
     public function index()
     {
         $products = Product::with('category')->get();
-
         return view('products.index', compact('products'));
     }
 
@@ -26,6 +25,11 @@ class ProductController extends Controller
     {
         $categories = Category::orderBy('name', 'ASC')->get();
         return view('products.create', compact('categories'));
+    }
+
+    public function show($id)
+    {
+        dd($id.'xxxxx');
     }
 
     /**
